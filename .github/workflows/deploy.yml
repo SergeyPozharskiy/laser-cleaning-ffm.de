@@ -28,6 +28,8 @@ jobs:
             /*.html
             /robots.txt
             /sitemap.xml
+            /llms.txt
+            /llms-full.txt
             /resources/img/
           sparse-checkout-cone-mode: false
 
@@ -35,7 +37,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p _site/resources
-          cp ./*.html robots.txt sitemap.xml _site/
+          cp ./*.html robots.txt sitemap.xml llms.txt llms-full.txt _site/
           cp -r resources/img _site/resources/
           echo "Files to deploy:"
           find _site -type f | sort | sed 's#^_site/#  #'
@@ -84,7 +86,7 @@ jobs:
       - name: Smoke test
         run: |
           set -euo pipefail
-          for page in "" impressum.html datenschutz.html; do
+          for page in "" impressum.html datenschutz.html llms.txt llms-full.txt; do
             code=$(curl -s -o /dev/null -w '%{http_code}' --retry 3 --retry-delay 5 "https://laser-cleaning-ffm.de/$page")
             echo "/$page -> $code"
             [ "$code" = "200" ] || { echo "::error::/$page returned $code"; exit 1; }
